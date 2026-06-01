@@ -1,0 +1,5 @@
+::1 - - [31/May/2026 23:07:31] "GET /index.html HTTP/1.1" 200 -
+::1 - - [31/May/2026 23:34:18] "GET /index.html HTTP/1.1" 200 -
+::1 - - [31/May/2026 23:34:39] "GET /index.html HTTP/1.1" 200 -
+::1 - - [31/May/2026 23:34:39] "GET /css/style.css HTTP/1.1" 200 -
+::1 - - [31/May/2026 23:34:39] "GET /css/responsive.css HTTP/1.1" 200 -

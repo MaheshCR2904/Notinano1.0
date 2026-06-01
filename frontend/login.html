@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log in to Notinano to manage your events and reminders.">
+    <title>Login — Notinano</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔔</text></svg>">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <h1>🔔 Notinano</h1>
+                    <p>Welcome back! Log in to continue.</p>
+                </div>
+
+                <form id="loginForm" autocomplete="on">
+                    <div class="form-group">
+                        <label class="form-label" for="loginUsername">Username or Email</label>
+                        <input type="text" id="loginUsername" class="form-input" placeholder="Enter your username or email" required autocomplete="username">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <div style="position:relative">
+                            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required autocomplete="current-password" style="padding-right:44px">
+                            <button type="button" class="toggle-password" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.1rem">👁</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width:100%;margin-top:8px">
+                        Log In
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    Don't have an account? <a href="signup.html">Sign up</a>
+                </div>
+            </div>
+
+            <div style="text-align:center;margin-top:20px">
+                <a href="index.html" style="color:var(--text-muted);font-size:0.85rem">← Back to home</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="js/api-client.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            Auth.initLogin();
+            Auth.initPasswordToggles();
+        });
+    </script>
+</body>
+</html>

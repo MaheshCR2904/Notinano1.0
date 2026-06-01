@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Notinano Dashboard - Manage your events, routines, notes, and smart notifications.">
+    <title>Dashboard — Notinano</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔔</text></svg>">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Overlay (mobile) -->
+        <div class="sidebar-overlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">🔔 Notinano</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-view="dashboard" id="navDashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-view="events" id="navEvents">
+                    <span class="nav-icon">📅</span>
+                    <span>Events</span>
+                </div>
+                <div class="nav-item" data-view="routines" id="navRoutines">
+                    <span class="nav-icon">⏰</span>
+                    <span>Routines</span>
+                </div>
+                <div class="nav-item" data-view="notes" id="navNotes">
+                    <span class="nav-icon">📝</span>
+                    <span>Daily Notes</span>
+                </div>
+                <div class="nav-item" data-view="notifications" id="navNotifications">
+                    <span class="nav-icon">🔔</span>
+                    <span>Notifications</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-details">
+                        <div class="user-name" id="userDisplayName">User</div>
+                        <div class="user-email" id="userDisplayEmail">user@email.com</div>
+                    </div>
+                </div>
+                <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px;justify-content:flex-start;gap:8px" onclick="Auth.logout()" id="logoutBtn">
+                    🚪 Log Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="content-header">
+                <div style="display:flex;align-items:center;gap:12px">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <h2 id="viewTitle">📊 Dashboard</h2>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="Events.openEventModal()" id="addEventBtn">
+                        + New Event
+                    </button>
+                </div>
+            </div>
+
+            <!-- ======================== DASHBOARD VIEW ======================== -->
+            <section class="view-section active" id="view-dashboard">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-card" id="statCardTotal">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-value" id="statTotalEvents">0</div>
+                        <div class="stat-label">Total Events</div>
+                    </div>
+                    <div class="stat-card glass-card" id="statCardUpcoming">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-value" id="statUpcoming">0</div>
+                        <div class="stat-label">Upcoming</div>
+                    </div>
+                    <div class="stat-card glass-card" id="statCardRoutines">
+                        <div class="stat-icon">⏰</div>
+                        <div class="stat-value" id="statRoutines">0</div>
+                        <div class="stat-label">Routines</div>
+                    </div>
+                    <div class="stat-card glass-card" id="statCardNotes">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-value" id="statNotes">0</div>
+                        <div class="stat-label">Notes</div>
+                    </div>
+                </div>
+
+                <!-- Today's Events -->
+                <div class="glass-card" style="margin-top:8px">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+                        <h4>📌 Today's Events</h4>
+                        <button class="btn btn-ghost btn-sm" onclick="Events.switchView('events')">View All →</button>
+                    </div>
+                    <div id="todayEvents">
+                        <div class="loading-overlay"><div class="spinner"></div></div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:16px;margin-top:24px">
+                    <button class="glass-card" style="text-align:center;cursor:pointer;border:none;color:var(--text-primary)" onclick="Events.openEventModal()" id="quickAddEvent">
+                        <div style="font-size:1.5rem;margin-bottom:8px">📅</div>
+                        <div style="font-weight:600;font-size:0.9rem">New Event</div>
+                    </button>
+                    <button class="glass-card" style="text-align:center;cursor:pointer;border:none;color:var(--text-primary)" onclick="Events.switchView('routines');setTimeout(()=>Events.openRoutineModal(),100)" id="quickAddRoutine">
+                        <div style="font-size:1.5rem;margin-bottom:8px">⏰</div>
+                        <div style="font-weight:600;font-size:0.9rem">Add Routine</div>
+                    </button>
+                    <button class="glass-card" style="text-align:center;cursor:pointer;border:none;color:var(--text-primary)" onclick="Events.switchView('notes');setTimeout(()=>Events.openNoteModal(),100)" id="quickAddNote">
+                        <div style="font-size:1.5rem;margin-bottom:8px">📝</div>
+                        <div style="font-weight:600;font-size:0.9rem">Write Note</div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ======================== EVENTS VIEW ======================== -->
+            <section class="view-section" id="view-events">
+                <!-- Filter Tabs -->
+                <div class="tabs" id="eventFilterTabs">
+                    <button class="tab-item event-filter-tab active" data-filter="all">All Events</button>
+                    <button class="tab-item event-filter-tab" data-filter="daily_event">📅 Daily</button>
+                    <button class="tab-item event-filter-tab" data-filter="special_moment">⭐ Special</button>
+                    <button class="tab-item event-filter-tab" data-filter="place_visit">📍 Places</button>
+                </div>
+
+                <!-- Events List -->
+                <div class="events-list" id="eventsList">
+                    <div class="loading-overlay"><div class="spinner"></div></div>
+                </div>
+            </section>
+
+            <!-- ======================== ROUTINES VIEW ======================== -->
+            <section class="view-section" id="view-routines">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+                    <p style="color:var(--text-secondary)">Build your ideal daily schedule with fixed or flexible time blocks.</p>
+                    <button class="btn btn-primary btn-sm" onclick="Events.openRoutineModal()" id="addRoutineBtn">+ Add Routine</button>
+                </div>
+                <div class="routine-grid" id="routinesList">
+                    <div class="loading-overlay"><div class="spinner"></div></div>
+                </div>
+            </section>
+
+            <!-- ======================== NOTES VIEW ======================== -->
+            <section class="view-section" id="view-notes">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+                    <p style="color:var(--text-secondary)">Capture your daily thoughts, reflections, and ideas.</p>
+                    <button class="btn btn-primary btn-sm" onclick="Events.openNoteModal()" id="addNoteBtn">+ New Note</button>
+                </div>
+                <div class="notes-grid" id="notesList">
+                    <div class="loading-overlay"><div class="spinner"></div></div>
+                </div>
+            </section>
+
+            <!-- ======================== NOTIFICATIONS VIEW ======================== -->
+            <section class="view-section" id="view-notifications">
+                <div style="display:grid;grid-template-columns:1fr;gap:24px">
+                    <!-- Pending Reminders -->
+                    <div>
+                        <h4 style="margin-bottom:16px">⏳ Pending Reminders</h4>
+                        <div id="pendingReminders">
+                            <div class="loading-overlay"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Notification History -->
+                    <div>
+                        <h4 style="margin-bottom:16px">📋 Notification History</h4>
+                        <div id="notificationLogs">
+                            <div class="loading-overlay"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ======================== EVENT MODAL ======================== -->
+    <div class="modal-overlay" id="eventModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="eventModalTitle">Create Event</h3>
+                <button class="modal-close" onclick="Events.closeModal('eventModal')">&times;</button>
+            </div>
+            <form id="eventForm">
+                <div class="modal-body">
+                    <input type="hidden" id="eventId">
+
+                    <div class="form-group">
+                        <label class="form-label" for="eventTitle">Event Title *</label>
+                        <input type="text" id="eventTitle" class="form-input" placeholder="What's happening?" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="eventDescription">Description</label>
+                        <textarea id="eventDescription" class="form-textarea" placeholder="Add details..." rows="3"></textarea>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <div class="form-group">
+                            <label class="form-label" for="eventType">Event Type *</label>
+                            <select id="eventType" class="form-select" required>
+                                <option value="daily_event">📅 Daily Event</option>
+                                <option value="special_moment">⭐ Special Moment</option>
+                                <option value="place_visit">📍 Place Visit</option>
+                                <option value="daily_note">📝 Daily Note</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="eventDatetime">Date & Time *</label>
+                            <input type="datetime-local" id="eventDatetime" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-checkbox">
+                            <input type="checkbox" id="eventRecurring">
+                            <span>Recurring event</span>
+                        </label>
+                    </div>
+
+                    <div id="eventRecurrenceFields" style="display:none">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                            <div class="form-group">
+                                <label class="form-label" for="eventRecurrenceType">Repeat</label>
+                                <select id="eventRecurrenceType" class="form-select">
+                                    <option value="">Select...</option>
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                    <option value="yearly">Yearly</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="eventRecurrenceEnd">Until</label>
+                                <input type="date" id="eventRecurrenceEnd" class="form-input">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="Events.closeModal('eventModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="eventSaveBtn">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================== ROUTINE MODAL ======================== -->
+    <div class="modal-overlay" id="routineModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="routineModalTitle">Add Routine</h3>
+                <button class="modal-close" onclick="Events.closeModal('routineModal')">&times;</button>
+            </div>
+            <form id="routineForm">
+                <div class="modal-body">
+                    <input type="hidden" id="routineId">
+
+                    <div class="form-group">
+                        <label class="form-label" for="routineName">Routine Name *</label>
+                        <input type="text" id="routineName" class="form-input" placeholder="e.g. Morning Workout" required>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <div class="form-group">
+                            <label class="form-label" for="routineTime">Start Time *</label>
+                            <input type="time" id="routineTime" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="routineEndTime">End Time <span style="color:var(--text-muted)">(flexible)</span></label>
+                            <input type="time" id="routineEndTime" class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Days of the Week</label>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+                            <label class="form-checkbox" style="gap:4px">
+                                <input type="checkbox" class="day-toggle" value="MON"><span style="font-size:0.85rem">Mon</span>
+                            </label>
+                            <label class="form-checkbox" style="gap:4px">
+                                <input type="checkbox" class="day-toggle" value="TUE"><span style="font-size:0.85rem">Tue</span>
+                            </label>
+                            <label class="form-checkbox" style="gap:4px">
+                                <input type="checkbox" class="day-toggle" value="WED"><span style="font-size:0.85rem">Wed</span>
+                            </label>
+                            <label class="form-checkbox" style="gap:4px">
+                                <input type="checkbox" class="day-toggle" value="THU"><span style="font-size:0.85rem">Thu</span>
+                            </label>
+                            <label class="form-checkbox" style="gap:4px">
+                                <input type="checkbox" class="day-toggle" value="FRI"><span style="font-size:0.85rem">Fri</span>
+                            </label>
+                            <label class="form-checkbox" style="gap:4px">
+                                <input type="checkbox" class="day-toggle" value="SAT"><span style="font-size:0.85rem">Sat</span>
+                            </label>
+                            <label class="form-checkbox" style="gap:4px">
+                                <input type="checkbox" class="day-toggle" value="SUN"><span style="font-size:0.85rem">Sun</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-checkbox">
+                            <input type="checkbox" id="routineFixed" checked>
+                            <span>Fixed schedule</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="routineDescription">Description</label>
+                        <textarea id="routineDescription" class="form-textarea" placeholder="Add details..." rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="Events.closeModal('routineModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="routineSaveBtn">Save Routine</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================== NOTE MODAL ======================== -->
+    <div class="modal-overlay" id="noteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="noteModalTitle">New Note</h3>
+                <button class="modal-close" onclick="Events.closeModal('noteModal')">&times;</button>
+            </div>
+            <form id="noteForm">
+                <div class="modal-body">
+                    <input type="hidden" id="noteIdField">
+
+                    <div class="form-group">
+                        <label class="form-label" for="noteDate">Date *</label>
+                        <input type="date" id="noteDate" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="noteContent">Note *</label>
+                        <textarea id="noteContent" class="form-textarea" placeholder="Write your thoughts, reflections, or anything you want to remember..." rows="6" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="Events.closeModal('noteModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="noteSaveBtn">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/api-client.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/events.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Guard: redirect to login if not authenticated
+            if (!Auth.requireAuth()) return;
+
+            // Initialize dashboard
+            Events.init();
+        });
+    </script>
+</body>
+</html>

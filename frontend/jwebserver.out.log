@@ -1,0 +1,15 @@
+Binding to loopback by default. For all interfaces use "-b 0.0.0.0" or "-b ::".
+Serving D:\IOT Final\notinano\frontend and subdirectories on 127.0.0.1 port 5500
+URL http://127.0.0.1:5500/
+127.0.0.1 - - [01/Jun/2026:04:44:56 +0530] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jun/2026:04:54:51 +0530] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jun/2026:05:03:01 +0530] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jun/2026:05:03:01 +0530] "GET /css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jun/2026:05:03:01 +0530] "GET /css/responsive.css HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jun/2026:05:03:19 +0530] "GET /signup.html HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jun/2026:05:03:21 +0530] "GET /js/api-client.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jun/2026:05:03:21 +0530] "GET /js/auth.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jun/2026:05:04:45 +0530] "GET /dashboard.html HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jun/2026:05:04:45 +0530] "GET /js/notifications.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jun/2026:05:04:45 +0530] "GET /js/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Jun/2026:05:20:18 +0530] "GET /index.html HTTP/1.1" 200 -
